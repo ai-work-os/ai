@@ -468,6 +468,15 @@ EOF
 
 ### duty-monitor 动态命令
 
+home/Linux 生产环境里,duty-monitor 由 user-level `nerve.service` 启动的 `node dist/cli.js serve` 自动 spawn;排查运行状态先看:
+
+```bash
+systemctl --user status nerve
+journalctl --user -u nerve -n 100
+```
+
+启用任务配置在 `~/.nerve/plugins/duty-monitor/tasks.json`;任务说明/spec 在 `~/.ai/ops/duties/*.md`,总表在 `~/.ai/ops/duties/SCHEDULE.md`。不要直接启用暂停任务;先确认任务 spec、运行窗口和回滚方式。
+
 DM 发给 `duty-monitor`:
 
 | 命令 | 含义 |
@@ -481,7 +490,7 @@ DM 发给 `duty-monitor`:
 | `status` | 显示运行状态 |
 | `reload` | 从磁盘重新加载任务 |
 
-任务持久化在 `~/.nerve/duty-tasks.json`。
+任务持久化在 `~/.nerve/plugins/duty-monitor/tasks.json`。
 
 ### 不要踩的坑
 
